@@ -206,33 +206,43 @@ body {
     margin-bottom: 40px;
 }
 
-/* Hero Image Custom Arch Shape */
+/* Hero Image Custom Circle Shape */
 .hero-image-outer {
     position: relative;
-    width: 250px;
-    height: 310px;
+    width: 260px;
+    height: 260px;
     margin: 40px auto 0 auto;
 }
 
 .hero-image-glow {
     position: absolute;
-    bottom: 0;
-    left: -15px;
+    top: -10px;
+    left: -10px;
     width: 280px;
     height: 280px;
-    border-radius: 140px 140px 0 0;
-    background-color: rgba(226, 171, 171, 0.12); /* Solid light rose-mauve backing arch */
+    border-radius: 50%;
+    background: transparent;
+    border: 3px solid var(--color-accent-rose);
+    opacity: 0.85;
     z-index: 1;
+    filter: drop-shadow(var(--shadow-glow));
+    transition: var(--transition-smooth);
+}
+
+.hero-image-outer:hover .hero-image-glow {
+    transform: scale(1.03);
+    opacity: 1;
 }
 
 .hero-image-container {
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: 125px 125px 0 0; /* Creates arch top */
+    border-radius: 50%; /* Creates perfect circle shape */
     overflow: hidden;
-    background: transparent;
+    background: #ffffff; /* Solid white background inside the circle cutout */
     z-index: 2;
+    box-shadow: var(--shadow-premium);
 }
 
 .hero-avatar {
@@ -245,7 +255,7 @@ body {
 }
 
 .hero-image-outer:hover .hero-avatar {
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
 /* ==========================================
@@ -607,19 +617,20 @@ body {
     
     .hero-image-outer {
         width: 200px;
-        height: 250px;
+        height: 200px;
     }
     
     .hero-image-glow {
         display: block;
         width: 220px;
         height: 220px;
-        border-radius: 110px 110px 0 0;
+        border-radius: 50%;
         left: -10px;
+        top: -10px;
     }
     
     .hero-image-container {
-        border-radius: 100px 100px 0 0;
+        border-radius: 50%;
         aspect-ratio: auto;
     }
     
